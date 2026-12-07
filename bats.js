@@ -3,6 +3,9 @@
 // and the nav words give a tiny hop as it passes. About 30 seconds later they build themselves back,
 // pixel by pixel, on new random nav words. They only ever hang from a word, never from the empty gaps.
 (function () {
+  // Loaded with data-october (the homepage), the bats only show up in October. Other pages always have them.
+  if (document.currentScript && document.currentScript.hasAttribute('data-october') && new Date().getMonth() !== 9) return;
+
   const COUNT = 5;
   const PX    = 2.5;    // size of one sprite pixel
   const PX_PHONE = 2;   // ...on phones, where the bats are a little smaller

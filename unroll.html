@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nick Tavaf — Unroll</title>
+<link rel="stylesheet" href="css/project.css">
+<link rel="stylesheet" href="css/unroll.css">
+</head>
+<body>
+<nav>
+  <div class="group">
+    <a href="index.html" data-s>Nick Tavaf</a>
+    <a href="index.html" data-s>Work.</a>
+    <a href="#" data-s data-fun>Fun.</a>
+    <a href="bio.html" data-s>About.</a>
+  </div>
+  <div class="group"><button id="toggleBtn" type="button" data-s>b&amp;w</button></div>
+</nav>
+
+<main>
+  <h1 class="title" id="title" aria-label="Unroll">UNROLL</h1>
+  <p class="sub">UNROLL 001 · DIY digital camera · 3D-printed shell · In progress</p>
+
+  <div class="stage hero-cam">
+    <span class="tag tl"><span class="dot"></span><b>UNROLL 001</b></span>
+    <span class="tag tr">Print 1</span>
+    <span class="tag bl">Front</span>
+    <span class="tag br">7.12.26</span>
+    <figure><img src="images/Unroll%20Front.png" alt="Front of the black 3D-printed camera shell, taped together with blue tape, on a silver stand" width="1022" height="767"></figure>
+  </div>
+
+  <section>
+    <h2>Overview</h2>
+    <p>UNROLL 001 is a small digital camera I'm designing and building, with a 3D-printed shell. It shoots in rolls of 15 photos, like film, and the last shot of a roll posts the whole roll to an app where you and your friends see each other's rolls.</p>
+  </section>
+
+  <section>
+    <h2>Print 1</h2>
+    <p class="date">7 Dec 2026</p>
+    <p>The first print of the camera: just the shell, taped together, to test where all the parts will go.</p>
+    <div class="stage views">
+      <figure><span class="num">01</span><button type="button"><img src="images/Unroll%20Front.png" alt="Front of the black printed shell on a silver stand" width="1022" height="767" loading="lazy"></button><figcaption>Front</figcaption></figure>
+      <figure><span class="num">02</span><button type="button"><img src="images/Unroll%20Back.png" alt="Back of the printed shell with the screen window" width="928" height="696" loading="lazy"></button><figcaption>Back</figcaption></figure>
+      <figure><span class="num">03</span><button type="button"><img src="images/Unroll%20Angle.png" alt="The printed shell from an angle" width="1135" height="851" loading="lazy"></button><figcaption>Angle</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="app">
+    <h2>App</h2>
+    <p class="date">First version</p>
+    <p>The first version of the app. No photos yet, just a test of how everything might look.</p>
+    <div class="stage phones">
+      <figure><div class="device"><div class="screen"><iframe src="unroll-app.html?theme=dark#/home" title="App home feed, live" loading="lazy"></iframe></div></div><figcaption>Home</figcaption></figure>
+      <figure><div class="device"><div class="screen"><iframe src="unroll-app.html?theme=dark#/camera" title="App camera tab, live" loading="lazy"></iframe></div></div><figcaption>Camera</figcaption></figure>
+      <figure><div class="device"><div class="screen"><iframe src="unroll-app.html?theme=dark#/me" title="App profile, live" loading="lazy"></iframe></div></div><figcaption>You</figcaption></figure>
+    </div>
+    <p class="app-bar"><span>Live. Scroll and tap around.</span><a href="unroll-app.html?theme=dark&amp;back=unroll.html%23app#/home">Full screen ↗</a></p>
+  </section>
+
+  <div class="pager">
+    <a href="confession.html">← Previous Project: Confession Box</a>
+    <a href="index.html">All Projects</a>
+  </div>
+</main>
+
+<footer><span data-s>New York, NY</span><span data-s>© 2026</span></footer>
+
+<div class="lb" id="lb" hidden><img id="lbImg" alt=""></div>
+<script src="project.js"></script>
+<script src="fun.js"></script>
+<script>
+  // the app is drawn at phone size (390 wide) and scaled down to fit each frame
+  const fit = () => document.querySelectorAll('.screen').forEach(s => { s.firstElementChild.style.transform = `scale(${s.clientWidth / 390})`; });
+  const ro = new ResizeObserver(fit);
+  document.querySelectorAll('.screen').forEach(s => ro.observe(s));
+  fit();
+</script>
+</body>
+</html>

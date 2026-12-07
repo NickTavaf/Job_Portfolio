@@ -13,7 +13,9 @@
   /* SCALE: 1 design pixel. The blocks were designed 720px wide.
      On smaller screens --u shrinks so everything scales down together. */
   --design-width: 720;
-  --u: min(1px, calc((100vw - 48px) / var(--design-width)));
+  --design-height: 628;   /* the whole stack, top row to WEBPAGES, in design pixels: --u also shrinks so it fits one screen */
+  --u: min(1px, calc((100vw - 48px) / var(--design-width)), calc((100vh - 153px) / var(--design-height)));
+  --u: min(1px, calc((100vw - 48px) / var(--design-width)), calc((100svh - 153px) / var(--design-height)));
 
   /* LOCK */
   --lock-font: calc(200 * var(--u));
@@ -23,15 +25,20 @@
   --lamp-bar-height:  calc(60 * var(--u));
 
   /* GLIMPO */
-  --glimpo-font: calc(120 * var(--u));
+  --glimpo-font: calc(98 * var(--u));
 
   /* CONFESSION BOX */
-  --confession-font:    calc(112 * var(--u));
+  --confession-font:    calc(86 * var(--u));
   --confession-spacing: calc(-3 * var(--u));
 
   /* WEBPAGES */
   --web-font:    calc(100 * var(--u));
   --web-stretch: 1.7;
+
+  /* UNROLL */
+  --unroll-font:  calc(118 * var(--u));
+  --unroll-width: calc(130 * var(--u));
+  --unroll-shift: 12;     /* how far UNROLL sits down its column, in design pixels */
 
   /* LAYOUT */
   --row-gap: max(4px, calc(8 * var(--u)));
@@ -200,7 +207,7 @@ main {
 .block-glimpo .proj-title {
   font-size: var(--glimpo-font);
   color: var(--fg);
-  transform: scaleX(1.9) scaleY(1);
+  transform: scaleX(1.75) scaleY(1);
   transition: color 0.3s;
 }
 
@@ -233,6 +240,32 @@ main {
   transition: color 0.3s;
 }
 
+/* ── ROW 2: GLIMPO + CONFESSION BOX, with UNROLL standing up beside both ── */
+.row-side {
+  display: grid;
+  grid-template-columns: 1fr var(--unroll-width);
+  gap: var(--row-gap);
+}
+
+/* ── UNROLL ── */
+/* Clear, read bottom to top like LAMP, nudged down toward WEBPAGES. */
+.block-unroll {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  overflow: visible;
+}
+.block-unroll .lamp-text-wrap { overflow: visible; }
+
+.block-unroll .proj-title {
+  font-size: var(--unroll-font);
+  color: var(--fg);
+  writing-mode: vertical-rl;
+  letter-spacing: calc(6 * var(--u));
+  transform: translateY(calc(var(--unroll-shift) * var(--u))) rotate(180deg) scaleX(1.2) scaleY(0.64);
+  padding: 0;
+  transition: color 0.3s;
+}
+
 /* ── FOOTER ── */
 footer {
   padding: 10px 24px 14px;
@@ -252,9 +285,10 @@ footer {
 /* ── PHONES ── */
 @media (max-width: 500px) {
   nav { padding: 18px 16px; }
-  .nav-left { gap: 12px; }
-  .nav-right { gap: 10px; }
+  .nav-left { gap: 10px; }
+  .nav-right { gap: 8px; }
+  .site-name { white-space: nowrap; }   /* keeps the name on one line now that the nav has 5. */
   main { padding-left: 16px; padding-right: 16px; }
-  :root { --u: min(1px, calc((100vw - 32px) / var(--design-width))); }
+  :root { --u: min(1px, calc((100vw - 32px) / var(--design-width)), calc((100svh - 153px) / var(--design-height))); }
   footer { padding: 10px 16px 14px; }
 }
