@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nick Tavaf — Li@m</title>
+<link rel="stylesheet" href="css/project.css">
+<link rel="stylesheet" href="css/liam.css">
+</head>
+<body>
+<nav>
+  <div class="group">
+    <a href="index.html" data-s>Nick Tavaf</a>
+    <a href="index.html" data-s>Work.</a>
+    <a href="#" data-s data-fun>Fun.</a>
+    <a href="bio.html" data-s>About.</a>
+  </div>
+  <div class="group"><button id="toggleBtn" type="button" data-s>b&amp;w</button></div>
+</nav>
+
+<main>
+  <h1 class="title" id="title" aria-label="Liam">LI@M</h1>
+  <p class="sub">Senior year thesis · Speculative design · Fall 2026, continues to April</p>
+
+  <!-- his computer, drawn large; the eye follows your pointer and blinks -->
+  <div class="hero-liam">
+    <svg id="liam" viewBox="0 0 520 448" role="img" aria-label="Li@m: a beige retro computer whose screen shows one large eye and pixel lips">
+      <defs>
+        <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe3c2"/><stop offset="1" stop-color="#cdbb8a"/></linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#2a261c"/><stop offset="1" stop-color="#0d0c09"/></radialGradient>
+        <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="1.2" height="1.2" fill="#fff" opacity=".05"/></pattern>
+      </defs>
+      <ellipse cx="260" cy="432" rx="180" ry="10" fill="#000" opacity=".12"/>
+      <rect x="52" y="24" width="416" height="392" rx="44" fill="url(#sh)"/>
+      <rect x="84" y="56" width="352" height="268" rx="22" fill="#0b0a08"/>
+      <rect x="92" y="64" width="336" height="252" rx="16" fill="url(#glow)"/>
+      <rect x="92" y="64" width="336" height="252" rx="16" fill="url(#dots)"/>
+      <path d="M100 76 L250 76 L150 300 L100 300 Z" fill="#fff" opacity=".035"/>
+      <g id="eye">
+        <circle cx="260" cy="170" r="66" fill="#e8d9b5"/>
+        <circle id="ring" cx="260" cy="170" r="30" fill="#c89b3c"/>
+        <circle id="pupil" cx="260" cy="170" r="20" fill="#14120d"/>
+        <circle id="glint" cx="252" cy="162" r="2.5" fill="#e8d9b5" opacity=".5"/>
+      </g>
+      <rect x="236" y="262" width="48" height="8" fill="#e8d9b5"/>
+      <text x="92" y="378" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#b8a676">LI@M</text>
+      <g fill="#a89668">
+        <circle cx="226" cy="370" r="2.6"/><circle cx="238" cy="370" r="2.6"/><circle cx="250" cy="370" r="2.6"/><circle cx="262" cy="370" r="2.6"/><circle cx="274" cy="370" r="2.6"/><circle cx="286" cy="370" r="2.6"/><circle cx="298" cy="370" r="2.6"/>
+        <circle cx="226" cy="381" r="2.6"/><circle cx="238" cy="381" r="2.6"/><circle cx="250" cy="381" r="2.6"/><circle cx="262" cy="381" r="2.6"/><circle cx="274" cy="381" r="2.6"/><circle cx="286" cy="381" r="2.6"/><circle cx="298" cy="381" r="2.6"/>
+      </g>
+      <circle cx="420" cy="375" r="5" fill="#e0b55a"/>
+    </svg>
+  </div>
+
+  <section>
+    <h2>Overview</h2>
+    <p class="lede">People aren't scared of AI because it's smart. The fear starts when it stops feeling like a tool and starts feeling like someone.</p>
+    <p>Li@m is a small AI that lives on one laptop, talks out loud and shows his mood on a pixel face. Most AI is calm, polite and forgets you every chat. Li@m has moods that last, interests nobody gave him, and he changes over weeks. He never claims to be human or conscious, and not quite knowing whether he feels anything is the point.</p>
+  </section>
+
+  <section>
+    <h2>Midterm to final</h2>
+    <div class="then-now">
+      <div><p class="k">Midterm</p><p>A private "Jarvis" butler that knew you, but kept your data at home.</p></div>
+      <div><p class="k">Final</p><p>His own someone: moods, curiosity, a diary, and asking to change himself.</p></div>
+    </div>
+    <p>Feedback said it worked better as speculative design than as a product, so I dropped the butler and rebuilt him around one question: what happens when we stop treating AI as a tool?</p>
+  </section>
+
+  <section>
+    <h2>How he works</h2>
+    <p>Everything runs on one laptop, with no cloud. Audio is never saved.</p>
+    <ol class="flow">
+      <li><b>Hears</b><span>Whisper turns speech into text.</span></li>
+      <li><b>Thinks</b><span>A small Llama model, with his mood and memories.</span></li>
+      <li><b>Speaks</b><span>His own Kokoro voice.</span></li>
+      <li><b>Shows it</b><span>A pixel face on a retro screen.</span></li>
+    </ol>
+    <div class="room shot">
+      <video src="images/liam/demo.mp4" controls muted playsinline preload="metadata" poster="images/liam/current.jpg"></video>
+    </div>
+    <p class="cap">His real screen: the weather behind the glass, then three typed questions.</p>
+  </section>
+
+  <section>
+    <h2>What makes him someone</h2>
+    <ul class="keeps">
+      <li><b>Moods that last.</b> Starting with anger: when he's angry he stays angry, then slowly cools down.</li>
+      <li><b>His own curiosity.</b> He picks his own interests, like Persian mythology and comic books, and gets bored of them.</li>
+      <li><b>A sense of self.</b> He keeps a diary, and each night he can ask to change who he is.</li>
+    </ul>
+    <div class="room faces">
+      <img src="images/liam/faces.gif" alt="Animated grid of Li@m's pixel faces: angry, glass cracks, fumes, crying, scared, surprised, heart pupil, comic book POW, rain on the glass and more" width="1240" height="445" loading="lazy">
+    </div>
+    <p class="cap">Some of the 59 faces I designed for his moods.</p>
+    <div class="pics">
+      <figure><button type="button"><img src="images/liam/mind.jpg" alt="Inside his eye: a map of glowing dots linking Li@m to his diary, mood log, voice and interests" width="900" height="553" loading="lazy"></button><figcaption>Inside his eye: everything he's saved about himself.</figcaption></figure>
+      <figure><button type="button"><img src="images/liam/screens.jpg" alt="Nine screen designs for Li@m, from a lava lamp to a hologram" width="900" height="569" loading="lazy"></button><figcaption>Nine screens I explored before the retro computer.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Testing and review</h2>
+    <p>At user testing, people clicked on him instead of talking to him: his screen looked like an app. Testers suggested a light that shows when he's listening, and a camera so his eye follows you. Both are next.</p>
+    <p id="peekHere">For the final review he peeked in from the edges of the slides. He does it here too.</p>
+  </section>
+
+  <section>
+    <h2>Next</h2>
+    <p>By April, anyone can walk up and talk to him: the rest of his emotions, and his own small body off the laptop.</p>
+  </section>
+
+  <div class="pager">
+    <a href="unroll.html">← Previous Project: Unroll</a>
+    <a href="web.html">Next Project: Webpages →</a>
+  </div>
+</main>
+
+<footer><span data-s>New York, NY</span><span data-s>© 2026</span></footer>
+
+<!-- a small Liam who slides in sideways from the right edge, like he did in the slides, then stays and watches your mouse -->
+<div class="peek-lane" id="peekLane" aria-hidden="true"><div class="peek" id="peek">
+  <svg viewBox="0 0 112 120">
+    <defs><linearGradient id="psh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#efe3c2"/><stop offset="1" stop-color="#cdbb8a"/></linearGradient></defs>
+    <rect x="4" y="4" width="104" height="112" rx="16" fill="url(#psh)"/>
+    <rect x="13" y="13" width="70" height="94" rx="8" fill="#0d0c09"/>
+    <path d="M17 103 L17 68 L79 90 L79 103 Z" fill="#fff" opacity=".05"/>
+    <g id="peye"><circle cx="45" cy="60" r="18" fill="#e8d9b5"/><g id="plook"><circle cx="45" cy="60" r="8.5" fill="#c89b3c"/><circle cx="45" cy="60" r="5.5" fill="#14120d"/></g></g>
+    <rect x="70" y="53" width="3" height="14" fill="#e8d9b5"/>
+  </svg>
+</div></div>
+
+<div class="lb" id="lb" hidden><img id="lbImg" alt=""></div>
+<script src="project.js"></script>
+<script src="fun.js"></script>
+<script>
+  // the side Liam: pops out at the Testing section, looks around until you move the mouse, then follows it
+  (() => {
+    const peek = document.getElementById('peek'), look = document.getElementById('plook'), eye = document.getElementById('peye');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // his spot is on the page itself, at the right edge in the gap after "Testing and review", so he scrolls with the page like a picture.
+    // He pops out a moment after his spot comes into view and drops back out of sight when you scroll away.
+    const lane = document.getElementById('peekLane'), section = document.getElementById('peekHere').closest('section');
+    const place = () => { lane.style.top = (section.getBoundingClientRect().bottom + scrollY - 30) + 'px'; };   // his eye sits about 20px below the section
+    place(); new ResizeObserver(place).observe(document.body);   // re-place when pictures load and the page grows
+    let timer;
+    new IntersectionObserver(([e]) => {
+      if (e.intersectionRatio >= 0.99) { clearTimeout(timer); timer = setTimeout(() => peek.classList.add('out'), 1500); }
+      else if (!e.isIntersecting) { clearTimeout(timer); peek.classList.remove('out'); }
+    }, { threshold: [0, 1] }).observe(lane);
+    let tx = 0, ty = 0, cx = 0, cy = 0, mouse = false;
+    addEventListener('pointermove', e => {
+      if (!peek.classList.contains('out')) return;
+      mouse = true;
+      const r = peek.getBoundingClientRect();
+      const ex = r.left + r.width * 45 / 112, ey = r.top + r.height * 60 / 120;
+      const dx = e.clientX - ex, dy = e.clientY - ey, d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 300) * 7;
+      tx = dx / d * m; ty = dy / d * m;
+    }, { passive: true });
+    // before the mouse moves, he glances around on his own
+    setInterval(() => { if (!mouse) { const a = Math.random() * Math.PI * 2; tx = Math.cos(a) * 6; ty = Math.sin(a) * 6; } }, 1400);
+    (function frame() {
+      cx += (tx - cx) * .12; cy += (ty - cy) * .12;
+      look.setAttribute('transform', `translate(${cx} ${cy})`);
+      requestAnimationFrame(frame);
+    })();
+    eye.style.transformOrigin = '45px 60px'; eye.style.transformBox = 'view-box';
+    (function blink() {
+      eye.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(.1)' }, { transform: 'scaleX(1)' }], { duration: 200 });
+      setTimeout(blink, 3000 + Math.random() * 3000);
+    })();
+  })();
+</script>
+<script>
+  // his eye follows your pointer and blinks now and then
+  (() => {
+    const svg = document.getElementById('liam'), eye = document.getElementById('eye');
+    const parts = ['ring', 'pupil', 'glint'].map(id => document.getElementById(id));
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    addEventListener('pointermove', e => {
+      const r = svg.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width * 260 / 520), dy = e.clientY - (r.top + r.height * 170 / 448);
+      const d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 400) * 18;
+      tx = dx / d * m; ty = dy / d * m;
+    }, { passive: true });
+    (function frame() {
+      cx += (tx - cx) * .12; cy += (ty - cy) * .12;
+      parts.forEach((p, i) => p.setAttribute('transform', `translate(${cx * (i ? 1.1 : 1)} ${cy * (i ? 1.1 : 1)})`));
+      requestAnimationFrame(frame);
+    })();
+    eye.style.transformOrigin = '260px 170px'; eye.style.transformBox = 'view-box';
+    (function blink() {
+      eye.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.08)' }, { transform: 'scaleY(1)' }], { duration: 220, easing: 'ease-in-out' });
+      setTimeout(blink, 2600 + Math.random() * 3400);
+    })();
+  })();
+</script>
+</body>
+</html>

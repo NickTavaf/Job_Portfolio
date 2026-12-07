@@ -1,0 +1,53 @@
+/* liam.css: styles only for the Liam page.
+   The page is the site's usual black and white; only the pictures sit in Liam's own dark room, like the Unroll stage. */
+
+.room {
+  position: relative;
+  margin-top: 32px;
+  background: radial-gradient(ellipse 65% 70% at 50% 40%, #241f16 0%, #15130e 60%, #0d0c09 100%);
+  overflow: hidden;
+}
+.hero-liam { display: flex; justify-content: center; margin-top: 24px; }
+.hero-liam svg { width: min(480px, 86%); height: auto; }
+
+.lede { font-size: 22px; line-height: 1.4; max-width: 34em; margin-bottom: 14px; }
+.cap { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.k { font-size: 13px; color: var(--muted); }
+
+/* midterm / final, side by side in black-ruled boxes */
+.then-now { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--fg); border: 1px solid var(--fg); margin: 8px 0 16px; }
+.then-now > div { background: var(--bg); padding: 14px 16px; }
+.then-now > div + div { background: var(--fg); color: var(--bg); }
+.then-now p + p { margin-top: 4px; }
+
+/* how he works: four steps */
+.flow { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--fg); border: 1px solid var(--fg); margin-top: 16px; }
+.flow li { background: var(--bg); padding: 12px 14px 14px; }
+.flow b { display: block; font-family: var(--display); font-weight: normal; font-size: 22px; line-height: 1.1; }
+.flow span { display: block; font-size: 14px; line-height: 1.4; margin-top: 4px; color: var(--muted); }
+
+.shot { background: #0d0c09; margin-top: 20px; }
+.shot video { display: block; width: 100%; height: auto; }
+
+.keeps { list-style: none; margin-top: 4px; }
+.keeps li { padding: 10px 0; border-top: 1px solid var(--fg); }
+.keeps li:last-child { border-bottom: 1px solid var(--fg); }
+
+.faces { padding: 14px; margin-top: 20px; }
+.faces img { width: 100%; }
+
+/* the side Liam: a spot on the page at the right edge, in the gap after "Testing and review" (liam.html sets its top).
+   He's hidden past the edge and slides out while his spot is on screen (liam.html adds and removes .out). */
+.peek-lane { position: absolute; right: 0; top: 0; width: 110px; height: 120px; overflow: hidden; pointer-events: none; z-index: 4; }
+.peek { position: absolute; right: 0; top: 0; width: 96px; transform: translateX(105%); transition: transform .45s ease-in; }
+.peek.out { transform: translateX(32%); transition: transform 1.1s cubic-bezier(.3, 1.4, .5, 1); }   /* bouncy pop out, quick drop back */
+.peek svg { display: block; width: 100%; height: auto; filter: drop-shadow(-3px 3px 6px rgba(0,0,0,.15)); }
+@media (max-width: 1000px) { .peek { width: 76px; } .peek.out { transform: translateX(42%); } }   /* less of him on narrow screens, where text runs close to the edge */
+@media (prefers-reduced-motion: reduce) { .peek-lane { display: none; } }
+
+@media (max-width: 700px) {
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .then-now { grid-template-columns: minmax(0, 1fr); }
+  .peek { width: 72px; }
+  .lede { font-size: 19px; }
+}
