@@ -43,8 +43,14 @@
   }
   const back = layer(0), front = layer(3);
   const bx = back.getContext('2d'), fx = front.getContext('2d');
-  function size() { for (const c of [back, front]) { c.width = innerWidth * DPR; c.height = innerHeight * DPR; } }
-  size(); addEventListener('resize', size);
+  // The page's own size, not the window's: on a phone the window size shrinks when you pinch-zoom (and changes as the
+  // browser bar slides away), which left old frames on the canvas and moved things around.
+  let VW = 0, VH = 0;
+  function size() {
+    VW = back.clientWidth || document.documentElement.clientWidth; VH = back.clientHeight || document.documentElement.clientHeight;
+    for (const c of [back, front]) { const w = Math.round(VW * DPR), h = Math.round(VH * DPR); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } }
+  }
+  size();
 
   const byKey = k => document.querySelector('.block-' + k);
   const rnd = i => Math.abs(Math.sin(i * 12.9898 + 78.233) * 43758.5453) % 1;
@@ -140,7 +146,7 @@
   // Letter positions. When you hover a word the site flips its letters to 1s and 0s, which changes their widths;
   // the lights keep using where the real letters were, so the string doesn't jump around.
   const seen = new Map();
-  addEventListener('resize', () => seen.clear());
+  let seenW = 0;
   function letters(el) {
     const t = el.querySelector('.proj-title'), spans = t.querySelectorAll('span[data-char]');
     if (spans.length) {
@@ -349,10 +355,10 @@
   function spot() {
     const liam = byKey('liam').getBoundingClientRect(), foot = document.querySelector('footer').getBoundingClientRect();
     // on a phone the outlet sits a little way under LI@M, by its left edge, not down at the footer
-    const narrow = innerWidth < 600;
-    const oy = Math.min(narrow ? liam.bottom + 95 : foot.top + foot.height * 0.5, innerHeight - 22 * S), ox = narrow ? liam.left : liam.left + liam.width * 0.55;   // never cut off by the bottom of the window
+    const narrow = VW < 600;
+    const oy = Math.min(narrow ? liam.bottom + 95 : foot.top + foot.height * 0.5, VH - 22 * S), ox = narrow ? liam.left : liam.left + liam.width * 0.55;   // never cut off by the bottom of the window
     const floor = oy + 18 * S;
-    return { floor, outlet: [ox, oy], socket: [ox, oy], rest: [Math.min(liam.left + liam.width * 0.84, ox + 70 * S, innerWidth - 24 * S), floor - 7 * S] };
+    return { floor, outlet: [ox, oy], socket: [ox, oy], rest: [Math.min(liam.left + liam.width * 0.84, ox + 70 * S, VW - 24 * S), floor - 7 * S] };
   }
   const ease = t => t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3);
   handle.addEventListener('pointerdown', e => {
@@ -373,10 +379,10 @@
       const tx = plug.x - 28 * S, d = Math.hypot(tx - cordFrom[0], plug.y - cordFrom[1]);
       if (d > max) { const k = max / d; plug.x = cordFrom[0] + (tx - cordFrom[0]) * k + 28 * S; plug.y = cordFrom[1] + (plug.y - cordFrom[1]) * k; }
     }
-    plug.x = Math.max(32 * S, Math.min(innerWidth - 18 * S, plug.x)); plug.y = Math.max(14 * S, Math.min(spot().floor - 7 * S, plug.y));
+    plug.x = Math.max(32 * S, Math.min(VW - 18 * S, plug.x)); plug.y = Math.max(14 * S, Math.min(spot().floor - 7 * S, plug.y));
   };
   handle.addEventListener('pointermove', e => { if (plug.held) { plug.x = e.clientX + grabDX; plug.y = e.clientY + grabDY; keepIn(); } });
-  addEventListener('resize', () => { if (plug.state === 'loose' && !plug.held) { const r = spot().rest; plug.x = r[0]; plug.y = r[1]; } });
+  let lastOutlet = null;
   // any part of the plug (blades or body) is over the outlet plate
   function onSocket() {
     const o = spot().outlet, g = 4 * S;
@@ -468,8 +474,10 @@
 
   function frame(now) {
     const t = now / 1000, W = window.WRAP, cols = PALETTES[W.colors] || PALETTES.multi;
-    const s = Math.max(0.7, Math.min(1.15, innerWidth / 1000 + 0.3));
-    for (const c of [bx, fx]) { c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, innerWidth, innerHeight); }
+    size();
+    if (VW !== seenW) { seen.clear(); if (seenW && plug.state === 'loose' && !plug.held) plug.x = null; seenW = VW; }   // new width: re-measure, plug back to its spot
+    const s = Math.max(0.7, Math.min(1.15, VW / 1000 + 0.3));
+    for (const c of [bx, fx]) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); c.setTransform(DPR, 0, 0, DPR, 0, 0); }   // wipe every pixel
     const linked = W.links === 'on';
 
     // each block's wrap, in chain order, joined end to start
@@ -496,6 +504,8 @@
     S = s;
     const sp = spot();
     if (plug.x === null) { plug.x = sp.rest[0]; plug.y = sp.rest[1]; }
+    else if (lastOutlet && !plug.held) { plug.x += sp.outlet[0] - lastOutlet[0]; plug.y += sp.outlet[1] - lastOutlet[1]; }   // scrolls with the page, like the outlet
+    lastOutlet = sp.outlet;
     let view = 'side', z = 1, tail;
     if (plug.state === 'going') {
       const e = now - plug.t0, ap = [sp.socket[0] + 28 * s, sp.socket[1] + 1 * s];
@@ -506,7 +516,11 @@
       else { plug.state = 'in'; plug.onAt = now; remember(true); }
     }
     if (plug.state === 'in') { view = 'back'; z = 1; }
-    if (plug.state === 'loose' && !plug.held && plug.y < sp.floor - 7 * s) plug.y = Math.min(sp.floor - 7 * s, plug.y + 7);   // drops back to the floor
+    if (plug.state === 'loose' && !plug.held) {
+      if (plug.y < sp.floor - 7 * s) plug.y = Math.min(sp.floor - 7 * s, plug.y + 7);   // drops back to the floor
+      else plug.y = sp.floor - 7 * s;                                                     // never sinks under it
+      plug.x = Math.max(32 * s, Math.min(VW - 18 * s, plug.x));
+    }
     if (view === 'back') {
       tail = [sp.socket[0], sp.socket[1] + 16 * s * z];
       Object.assign(handle.style, { left: sp.socket[0] + 'px', top: sp.socket[1] + 'px' });
@@ -520,12 +534,12 @@
       cordFrom = cordAnchor.pt;
       const a = cordAnchor.pt, d = Math.hypot(tail[0] - a[0], tail[1] - a[1]);
       const c2 = view === 'back' ? [tail[0], tail[1] + Math.min(30 * s, d * 0.4)] : [tail[0] + Math.min(40 * s, d * 0.5), tail[1] + 3 * s];
-      const lie = Math.min(sp.floor, innerHeight) - 2 * s;
+      const lie = Math.min(sp.floor, VH) - 2 * s;
       runs.push({ layer: 'front', bulbs: false, lead: true, pts: cubic(a, [a[0] + cordAnchor.out[0] * Math.min(60 * s, d * 0.55), a[1] + cordAnchor.out[1] * Math.min(60 * s, d * 0.55)], c2, tail, 60).map(([x, y]) => [x, y > lie - 6 * s ? lie - 6 * s * Math.exp((lie - 6 * s - y) / (6 * s)) : y]) });   // rests on the floor, rounding onto it
     }
 
-    const m = 10 * s, R = innerWidth - m;
-    const inside = x => x < m ? m * Math.exp((x - m) / m) : x > R ? innerWidth - m * Math.exp((R - x) / m) : x;
+    const m = 10 * s, R = VW - m;
+    const inside = x => x < m ? m * Math.exp((x - m) / m) : x > R ? VW - m * Math.exp((R - x) / m) : x;
     for (const r of runs) r.pts = r.pts.map(([x, y]) => [inside(x), y]);
     drawOutlet(fx, sp.outlet, s);   // under the cord, so the cord hangs in front of the plate
     if (plug.state === 'loose') {          // a small note beside the outlet until the lights are plugged in
