@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en" data-design="contact">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>UNROLL</title>
+<script>(function(){var t=new URLSearchParams(location.search).get('theme');try{t=t||localStorage.getItem('unroll-theme')}catch(e){}if(t&&'light dark'.trim().indexOf(' ')>0)document.documentElement.dataset.theme=t})()</script>
+<style>
+/* ---------- structure shared by every design (the design CSS below sets the look) ---------- */
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;letter-spacing:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{text-decoration:none}
+h1,h2,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+p{text-wrap:pretty}h1,h2{text-wrap:balance}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--focus,var(--accent));outline-offset:2px}
+.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.app{max-width:var(--col,480px);margin:0 auto;min-height:100dvh;position:relative}
+.wrap{padding-inline:var(--gutter,16px)}
+
+.top{position:sticky;top:0;z-index:6;padding-top:env(safe-area-inset-top)}
+.top .bar{display:flex;align-items:center;gap:10px;min-height:52px;padding-inline:var(--gutter,16px)}
+.top .t-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{display:inline-grid;place-items:center;width:40px;height:40px;margin-left:-8px;border-radius:99px}
+.brand{display:flex;align-items:center;gap:8px;white-space:nowrap}
+
+main{padding-bottom:calc(var(--nav-h,60px) + 28px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;bottom:0;left:50%;translate:-50% 0;width:min(100%,var(--col,480px));z-index:8;display:grid;grid-template-columns:repeat(3,1fr);height:calc(var(--nav-h,60px) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
+.tabs .t-lbl{font-size:10px}
+
+.day{display:flex;align-items:baseline;gap:8px}
+.post{position:relative}
+.p-head{display:flex;align-items:center;gap:10px}
+.av{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;font-weight:700;font-size:14px;color:#fff;background:hsl(var(--h) 45% 42%)}
+.av.big{width:76px;height:76px;font-size:30px}
+.p-who{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.p-time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.car{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;position:relative;display:block}
+.ph{display:block;position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--tile-bg,#1a1a1a)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.ph img.ok{opacity:1}
+.car-wrap{position:relative}
+.car-nav{position:absolute;top:50%;translate:0 -50%;width:34px;height:34px;border-radius:99px;display:grid;place-items:center;opacity:0;transition:opacity .2s;z-index:2}
+.car-nav .i{width:18px;height:18px}
+.car-nav.prev{left:10px}.car-nav.next{right:10px}
+@media (hover:hover){.car-wrap:hover .car-nav:not([disabled]){opacity:1}}
+.car-nav[disabled]{visibility:hidden}
+.p-foot{display:flex;align-items:center;gap:12px}
+.like{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;min-height:40px}
+.like[aria-pressed=true] .i{fill:var(--like,var(--accent));stroke:var(--like,var(--accent))}
+.like.pop .i{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{40%{transform:scale(1.3)}}
+.seg{flex:1;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;align-items:center}
+.seg i{display:block;height:2px;background:var(--seg,#8884);border-radius:1px;transition:background .2s}
+.seg i.on{background:var(--seg-on,var(--ink))}
+.p-count{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.rolls{display:grid;grid-template-columns:repeat(2,1fr)}
+.rc{display:block;position:relative}
+.stamp{position:absolute;font-variant-numeric:tabular-nums;pointer-events:none}
+.grid15{display:grid;grid-template-columns:repeat(3,1fr)}
+.pf-stats{flex:1;display:grid;grid-template-columns:repeat(2,1fr)}.pf-stats li{display:flex;flex-direction:column;min-width:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:0 18px;font-weight:600;text-align:center;transition:transform .12s ease,opacity .2s}
+.btn:active:not(:disabled){transform:scale(.985)}
+.btn:disabled{opacity:.55}
+.bar-p{height:3px;background:var(--line);overflow:hidden}.bar-p i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s linear}
+
+.viewer{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:var(--v-bg,#000);color:var(--v-ink,#fff);animation:fade .18s ease}
+@keyframes fade{from{opacity:0}}
+.v-top{display:flex;align-items:center;gap:12px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px}
+.v-title{flex:1;min-width:0;text-align:center;line-height:1.25}
+.v-title small{display:block;opacity:.6;font-variant-numeric:tabular-nums}
+.v-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;border-radius:99px}
+.v-stage{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;display:grid;place-items:center}
+.v-stage img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-select:none;-webkit-touch-callout:default;will-change:transform}
+.v-nav{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:99px;display:grid;place-items:center}
+.v-nav.prev{left:12px}.v-nav.next{right:12px}
+@media (hover:none){.v-nav{display:none}}
+.v-hint{text-align:center;font-size:12px;padding:8px 20px calc(14px + env(safe-area-inset-bottom));opacity:.55}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h,60px) + 16px + env(safe-area-inset-bottom));translate:-50% 0;z-index:40;max-width:calc(100% - 32px);padding:10px 16px;font-size:14px;text-align:center;animation:up .25s ease}
+@keyframes up{from{transform:translateY(12px);opacity:0}}
+.screen{animation:fade .2s ease}
+/* default spacing; designs restyle */
+.day{padding-top:24px;padding-bottom:10px}.d-date{margin-left:auto}
+.post{padding-bottom:18px}.p-head{padding-block:10px}.p-foot{padding-top:8px}
+.end{padding:24px 16px 8px;text-align:center}
+.pf{display:flex;align-items:center;gap:18px;padding-top:22px}.pf-id{min-width:0}
+.pf-id{padding-top:16px}.pf-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.btn.sm{min-height:40px;font-size:14px}
+.sec{padding-top:26px;padding-bottom:12px}
+.rolls{gap:16px 10px}.stamp{right:8px;bottom:7px}
+.rc-meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-top:7px}
+.rp{display:flex;align-items:center;gap:10px;padding-block:14px}.rp .stamp{position:static;margin-left:auto}
+.g-tile{display:block;position:relative}
+.devp{padding-top:28px}.steps{margin:28px 0}.steps li{display:flex;gap:14px;padding:14px 0}.steps p{flex:1}
+.dv-grid{margin:24px 0}.bar-p{margin-top:22px}
+.frames{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;margin-top:22px}.frames i{height:26px}
+.c-note{margin-top:14px;font-size:15px}
+.crows{margin:26px 0 22px}.crows div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0}.crows dd{margin:0;text-align:right}.crows a{text-decoration:underline;text-underline-offset:3px}
+.slide::before,.slide::after,.g-tile::after{position:absolute;pointer-events:none;line-height:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}}
+
+/* ---------- design: contact ---------- */
+/* name: Contact | theme: #ffffff | scheme: light dark
+   Swiss and graphic. Bold Helvetica, square avatars, and every roll on a film band with frame numbers.
+   Light and dark: follows the phone, or pick one with the button on your profile. */
+:root{--font:"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;
+ --bg:#fff;--ink:#111;--mute:#767676;--off:#a3a3a3;--rule:#111;--hair:#e6e6e6;--band:#111;--band-ink:#fff;
+ --accent:#e5231b;--tile-bg:#2a2a2a;--seg:#d9d9d9;--seg-on:#111;--like:#e5231b;--nav-h:58px;--gutter:16px;--is-dark:0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+ --bg:#0b0b0b;--ink:#f2f2f0;--mute:#8d8d89;--off:#5f5f5c;--rule:#f2f2f0;--hair:#262626;--band:#1e1e1d;--band-ink:#f2f2f0;
+ --tile-bg:#2a2a2a;--seg:#ffffff2e;--seg-on:#f2f2f0;--is-dark:1;color-scheme:dark}}
+:root[data-theme=dark]{
+ --bg:#0b0b0b;--ink:#f2f2f0;--mute:#8d8d89;--off:#5f5f5c;--rule:#f2f2f0;--hair:#262626;--band:#1e1e1d;--band-ink:#f2f2f0;
+ --tile-bg:#2a2a2a;--seg:#ffffff2e;--seg-on:#f2f2f0;--is-dark:1;color-scheme:dark}
+html,body,.top,.tabs{transition:background-color .25s ease,color .25s ease}
+
+.top{background:var(--bg);box-shadow:0 2px 0 var(--rule)}
+.brand{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.brand::before{content:"";width:11px;height:11px;background:var(--accent)}
+.t-meta{font:11px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.t-title{font-weight:700;font-size:17px;letter-spacing:-.01em}
+.icon-btn.theme{margin:0 -8px 0 0}
+.tabs{background:var(--bg);box-shadow:0 -2px 0 var(--rule)}
+.tabs a{color:var(--off)}
+.tabs a[aria-current=page]{color:var(--ink)}
+.tabs .t-lbl{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tabs a[aria-current=page] .t-lbl::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;background:var(--accent);vertical-align:1px}
+
+.day{padding-top:34px;padding-bottom:12px;font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.d-date{font:11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.post{padding-bottom:20px}
+.av{border-radius:0;width:32px;height:32px;font-weight:700}
+.av.big{width:84px;height:84px;font-size:40px}
+.p-name{font-weight:700}
+.p-sub{font:11px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.02em}
+.p-time{font:11px var(--mono);color:var(--mute)}
+.car-wrap{background:var(--band);padding-top:10px}
+.slide{padding:0 10px 24px}
+.slide::after{content:"▸ " attr(data-f);left:10px;bottom:8px;font:10px var(--mono);color:var(--band-ink)}
+.slide::before{content:"UNROLL 001";right:10px;bottom:8px;font:10px var(--mono);color:var(--band-ink);opacity:.45;letter-spacing:.06em}
+.ph img.dev{animation:ct-dev 2.6s ease-out both}
+@keyframes ct-dev{0%{opacity:0;filter:grayscale(1) brightness(.2)}25%{opacity:1}100%{opacity:1;filter:none}}
+.car-nav{background:var(--bg);color:var(--ink);border-radius:0;margin-top:-7px}
+.like{font-weight:700;font-size:14px}
+.seg i{height:3px;border-radius:0}
+.p-count{font:11.5px var(--mono)}.p-count b{font-weight:400}
+.end{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.end::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;background:var(--accent)}
+
+/* profile: like any social account. Followers and following next to the picture, then name and buttons */
+.pf{padding-top:24px;gap:22px}
+.pf-stats li{padding-left:14px;box-shadow:inset 2px 0 0 var(--rule)}
+.pf-stats b{font-size:30px;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.pf-stats span{margin-top:7px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.pf-name{font-size:36px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.pf-handle{margin-top:7px;font:12px var(--mono);color:var(--mute)}
+.pf-cam{margin-top:3px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.pf-btns .btn{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.sec{margin-top:24px;padding-top:12px;box-shadow:inset 0 2px 0 var(--rule);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.rolls{background:var(--band);padding:12px 10px 8px;gap:12px 8px}
+.stamp{font:600 11px var(--mono);letter-spacing:.06em;color:#ff9a3c;text-shadow:0 0 5px #ff5a0099}
+.rc-meta{padding-top:6px;font:10px var(--mono);color:var(--band-ink)}.rc-meta b{font-weight:400}.rc-meta span{opacity:.6}
+.rc-meta b::before{content:"▸ "}
+.empty{color:var(--band-ink);font-size:13px;padding:20px 4px}
+.grid15{background:var(--band);padding:10px;gap:4px 8px}
+.g-tile{padding-bottom:18px}
+.g-tile::after{content:"▸ " attr(data-f);left:0;bottom:5px;font:10px var(--mono);color:var(--band-ink)}
+.rp .p-name{font-weight:700}.rp .p-sub{text-transform:none}
+
+.eyebrow{font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.dv-title{margin-top:6px;font-size:44px;font-weight:700;letter-spacing:-.045em;line-height:.95}
+.dv-title span{display:block;font-size:128px;letter-spacing:-.06em;line-height:.9}
+.dv-sub{margin-top:14px;font:11px var(--mono);color:var(--mute);text-transform:uppercase}
+.steps{box-shadow:inset 0 2px 0 var(--rule)}.steps li+li{box-shadow:inset 0 1px 0 var(--hair)}
+.s-n{display:grid;place-items:center;flex:none;width:22px;height:22px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700}
+.steps p{font-size:15px;color:var(--mute)}.steps b{color:var(--ink)}
+.btn{border-radius:0;font-weight:700}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.secondary{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+.fine{margin-top:12px;text-align:center;font:11px var(--mono);color:var(--mute)}
+.dv-big{margin:16px 0 2px;font-size:150px;font-weight:700;letter-spacing:-.06em;line-height:.9;font-variant-numeric:tabular-nums}
+.dv-grid{background:var(--band);padding:10px;gap:4px 8px}
+.bar-p{background:var(--hair);height:4px}
+
+.viewer{--v-bg:#111}
+.v-btn{border-radius:0;color:#fff}.v-close,.v-nav{background:#ffffff1a}.v-save{background:#fff;color:#111}
+.v-nav{border-radius:0}
+.v-title{font-weight:700;font-size:15px}.v-title small{font:400 11px var(--mono)}
+.toast{background:var(--ink);color:var(--bg);border-radius:0;font-weight:700;font-size:14px}
+.frames{background:var(--band);padding:8px}.frames i{background:#ffffff1f}.frames i.on{background:var(--band-ink,#fff)}
+.c-note{color:var(--mute)}
+.crows{box-shadow:inset 0 2px 0 var(--rule)}.crows div+div{box-shadow:inset 0 1px 0 var(--hair)}
+.crows dt{font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.crows dd{font-size:15px;font-weight:600}
+
+
+/* full-screen exit strip: shown only when the page was opened with ?back=<page> */
+.exit{position:sticky;top:0;z-index:7;display:flex;align-items:center;height:40px;padding:0 14px;background:#000;color:#fff;font:600 14px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;text-decoration:none;gap:6px}
+.exit:hover{background:#1c1c1c}
+body.has-exit .top{top:40px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12.5" rx="1.5"/><path d="M8.5 7l1.4-2.5h4.2L15.5 7"/><circle cx="12" cy="13.2" r="3.6"/></symbol>
+ <symbol id="i-dev" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5v5.5M12 15v5.5M3.5 12H9M15 12h5.5"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+ <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></symbol>
+</svg>
+
+<div class="app">
+ <header class="top"><div class="bar" id="topbar"></div></header>
+ <main id="view"></main>
+</div>
+<nav class="tabs" aria-label="Main">
+ <a href="#/home" data-tab="home"><svg class="i"><use href="#i-home"/></svg><span class="t-lbl">Home</span></a>
+ <a href="#/camera" data-tab="camera"><svg class="i"><use href="#i-cam"/></svg><span class="t-lbl">Camera</span></a>
+ <a href="#/me" data-tab="me"><svg class="i"><use href="#i-user"/></svg><span class="t-lbl">You</span></a>
+</nav>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+ <div class="v-top">
+  <button class="v-btn v-close" id="vclose" aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+  <div class="v-title" id="vtitle"></div>
+  <a class="v-btn v-save" id="vsave" download aria-label="Save photo"><svg class="i"><use href="#i-save"/></svg></a>
+ </div>
+ <div class="v-stage" id="vstage">
+  <img id="vimg" alt="" draggable="false">
+  <button class="v-nav prev" id="vprev" aria-label="Previous photo"><svg class="i"><use href="#i-left"/></svg></button>
+  <button class="v-nav next" id="vnext" aria-label="Next photo"><svg class="i"><use href="#i-right"/></svg></button>
+ </div>
+ <p class="v-hint">Swipe for the next photo · pinch or double-tap to zoom</p>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const view=$('#view'), topbar=$('#topbar'), pad=(n,l=2)=>String(n).padStart(l,'0'), range=n=>[...Array(n)].map((_,i)=>i+1);
+const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const SHOTS=15;
+
+/* ---------- prototype data: the five UNROLL 001 cameras, about one roll each per day ---------- */
+const USERS=[
+ {id:'you',name:'You',handle:'you',cam:1,hue:4},
+ {id:'maya',name:'Maya',handle:'maya.r',cam:2,hue:205},
+ {id:'theo',name:'Theo',handle:'theo.w',cam:3,hue:150},
+ {id:'jules',name:'Jules',handle:'jules',cam:4,hue:36},
+ {id:'sam',name:'Sam',handle:'sam.k',cam:5,hue:275}];
+const U=Object.fromEntries(USERS.map(u=>[u.id,u]));
+function rnd(s){return()=>((s=Math.imul(s^s>>>15,s|1)+0x6d2b79f5|0)>>>0)/4294967296}
+const DAY=864e5, today=new Date(); today.setHours(0,0,0,0);
+let nextRoll={you:25};
+const posts=(()=>{
+  const R=rnd(20261207), no={you:24,maya:31,theo:18,jules:27,sam:12}, out=[];
+  for(let d=0;d<12;d++) for(const u of USERS){
+    if(d>0&&R()<.14) continue;
+    let t=new Date(today.getTime()-d*DAY+(9+R()*12)*36e5);
+    if(t>Date.now()) t=new Date(Date.now()-(0.4+R()*6)*36e5);
+    if(t<today.getTime()-d*DAY) t=new Date(today.getTime()-d*DAY+R()*36e5);
+    out.push({u:u.id,roll:no[u.id]--,t,n:SHOTS,likes:Math.floor(R()*5),liked:false,fresh:false});
+  }
+  return out.sort((a,b)=>b.t-a.t);
+})();
+
+/* ---------- dates ---------- */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const dayIdx=t=>Math.round((today-new Date(t).setHours(0,0,0,0))/DAY);
+const dayName=t=>{const d=dayIdx(t); return d===0?'Today':d===1?'Yesterday':WD[t.getDay()]};
+const md=t=>`${MON[t.getMonth()]} ${t.getDate()}`;
+const clock=t=>t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+function ago(t){const m=Math.round((Date.now()-t)/6e4); if(dayIdx(t)>0) return clock(t); return m<1?'Just now':m<60?m+'m':Math.floor(m/60)+'h'}
+const stamp=t=>`’${String(t.getFullYear()).slice(2)} ${pad(t.getMonth()+1)} ${pad(t.getDate())}`;
+
+/* ---------- placeholder photos: plain grey boxes until real photos exist ---------- */
+const cache={};
+async function photo(uid,roll,n){
+  const k='blank'; if(cache[k]) return cache[k];
+  const W=960, H=720, c=document.createElement('canvas'); c.width=W; c.height=H;
+  const g=c.getContext('2d');
+  g.fillStyle='#2b2b2b'; g.fillRect(0,0,W,H);
+  g.fillStyle='#8f8f8f'; g.font='500 62px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif';
+  g.textAlign='center'; g.textBaseline='middle'; g.fillText('No image yet',W/2,H/2);
+  const b=await new Promise(res=>c.toBlob(res,'image/png')); return cache[k]=URL.createObjectURL(b);
+}
+async function fill(img,uid,roll,n,dev){
+  if(img.dataset.src) return; img.dataset.src=1;
+  img.onload=()=>{img.classList.add('ok'); if(dev) img.classList.add('dev')};
+  img.src=await photo(uid,roll,n);
+}
+
+/* ---------- screens ---------- */
+let homeY=0, cur='home';
+/* light / dark: follows the phone unless you pick one (designs that have both) */
+const MODES='light dark'.trim().includes(' '), root=document.documentElement, mq=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>getComputedStyle(root).getPropertyValue('--is-dark').trim()==='1';
+function syncTheme(){ const c=getComputedStyle(root).getPropertyValue('--bg').trim(); if(c) $('meta[name=theme-color]').content=c }
+function toggleTheme(){ root.dataset.theme=isDark()?'light':'dark'; try{localStorage.setItem('unroll-theme',root.dataset.theme)}catch(_){} syncTheme() }
+mq.addEventListener('change',syncTheme); syncTheme();
+/* made-up follower counts for the prototype */
+const SOC={you:[214,186],maya:[1284,312],theo:[536,201],jules:[892,410],sam:[347,166]};
+const following={maya:true,theo:true,jules:true,sam:true};
+const num=n=>n.toLocaleString('en-US');
+function setTop(html){topbar.innerHTML=html}
+const brand=`<div class="brand"><span class="b-name">UNROLL</span></div>`;
+const back=`<button class="icon-btn back" onclick="goBack()" aria-label="Back">${ic('back')}</button>`;
+function goBack(){ history.length>1?history.back():location.hash='#/home' }
+
+function postHTML(p,i){
+  const u=U[p.u];
+  return `<article class="post" data-i="${i}">
+   <header class="p-head wrap"><a class="av" href="#/u/${u.id}" style="--h:${u.hue}" aria-label="${u.name}’s rolls">${u.name[0]}</a>
+    <div class="p-who"><a class="p-name" href="#/u/${u.id}">${u.name}</a><span class="p-sub">Roll ${pad(p.roll,3)} · ${p.n} photos</span></div>
+    <time class="p-time">${ago(p.t)}</time></header>
+   <div class="car-wrap"><div class="car" aria-label="${u.name}, roll ${p.roll}: swipe for more photos">${range(p.n).map(n=>
+     `<button class="slide" data-n="${n}" data-f="${pad(n)}" aria-label="Photo ${n} of ${p.n}"><span class="ph"><img alt="" draggable="false"></span></button>`).join('')}</div>
+    <button class="car-nav prev" aria-label="Previous photo" disabled>${ic('left')}</button><button class="car-nav next" aria-label="Next photo">${ic('right')}</button></div>
+   <div class="p-foot wrap"><button class="like" aria-pressed="${p.liked}" aria-label="Like">${ic('heart')}<span>${p.likes+(p.liked?1:0)}</span></button>
+    <div class="seg" style="--n:${p.n}" aria-hidden="true">${'<i></i>'.repeat(p.n)}</div><span class="p-count"><b>01</b> / ${pad(p.n)}</span></div>
+  </article>`;
+}
+function home(){
+  setTop(`${brand}<span class="t-title"></span><span class="t-meta">${USERS.length} cameras</span>`);
+  let html='', last='';
+  posts.forEach((p,i)=>{const dn=dayName(p.t); if(dn!==last){ html+=`<h2 class="day wrap"><span class="d-name">${dn}</span><span class="d-date">${md(p.t)}</span></h2>`; last=dn } html+=postHTML(p,i)});
+  view.innerHTML=`<section class="screen feed">${html}<p class="end wrap">You’re all caught up.</p></section>`;
+  wirePosts();
+  scrollTo(0,homeY);
+}
+function wirePosts(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const a=e.target; io.unobserve(a); a.dataset.seen=1; preload(a,+a.dataset.k||0) }),{rootMargin:'900px 0px'});
+  $$('.post').forEach(a=>{
+    const p=posts[+a.dataset.i], car=$('.car',a), segs=$$('.seg i',a), cnt=$('.p-count b',a), prev=$('.car-nav.prev',a), next=$('.car-nav.next',a);
+    io.observe(a);
+    let idx=-1;
+    const upd=()=>{ const k=Math.round(car.scrollLeft/car.clientWidth); if(k===idx) return; idx=k;
+      segs.forEach((s,j)=>s.classList.toggle('on',j===k)); cnt.textContent=pad(k+1); prev.disabled=k===0; next.disabled=k===p.n-1; preload(a,k) };
+    car.addEventListener('scroll',upd,{passive:true}); upd();
+    prev.onclick=()=>car.scrollBy({left:-car.clientWidth,behavior:'smooth'}); next.onclick=()=>car.scrollBy({left:car.clientWidth,behavior:'smooth'});
+    $$('.slide',a).forEach(s=>s.onclick=()=>openRoll(p,+s.dataset.n-1));
+    const lk=$('.like',a); lk.onclick=()=>{ p.liked=!p.liked; lk.setAttribute('aria-pressed',p.liked); $('span',lk).textContent=p.likes+(p.liked?1:0); lk.classList.remove('pop'); void lk.offsetWidth; if(p.liked) lk.classList.add('pop') };
+  });
+}
+function preload(a,k){ a.dataset.k=k; if(!a.dataset.seen) return; const p=posts[+a.dataset.i]; $$('.slide img',a).forEach((im,j)=>{ if(j>=k-1&&j<=k+2) fill(im,p.u,p.roll,j+1,p.fresh) }) }
+
+function profile(id){
+  const u=U[id], mine=posts.filter(p=>p.u===id), me=id==='you', [fl,fg]=SOC[id];
+  const followers=()=>fl+(me?0:following[id]?0:-1);
+  setTop(me?`${brand}<span class="t-title"></span>${MODES?`<button class="icon-btn theme" id="theme" aria-label="Switch light or dark mode">${ic('theme')}</button>`:''}`
+           :`${back}<span class="t-title">@${u.handle}</span>`);
+  view.innerHTML=`<section class="screen prof">
+   <div class="pf wrap"><span class="av big" style="--h:${u.hue}">${u.name[0]}</span>
+    <ul class="pf-stats"><li><b id="fl">${num(followers())}</b><span>Followers</span></li><li><b>${num(fg)}</b><span>Following</span></li></ul></div>
+   <div class="pf-id wrap"><h1 class="pf-name">${u.name}</h1><p class="pf-handle">@${u.handle}</p><p class="pf-cam">UNROLL 001 · Camera ${pad(u.cam)}</p></div>
+   <div class="pf-btns wrap">${me?`<button class="btn sm secondary" id="edit">Edit profile</button>`
+      :`<button class="btn sm ${following[id]?'secondary':'primary'}" id="fol" aria-pressed="${!!following[id]}">${following[id]?'Following':'Follow'}</button>`}
+     <button class="btn sm secondary" id="share">Share profile</button></div>
+   <h2 class="sec wrap">${me?'Your rolls':'Rolls'}</h2>
+   <div class="rolls wrap">${mine.map(p=>`<a class="rc" href="#/roll/${id}/${p.roll}" aria-label="Roll ${p.roll}, ${md(p.t)}">
+     <span class="ph"><img alt="" data-r="${p.roll}"><span class="stamp">${stamp(p.t)}</span></span>
+     <span class="rc-meta"><b>R${pad(p.roll,3)}</b><span>${dayIdx(p.t)<2?dayName(p.t):md(p.t)}</span></span></a>`).join('')||'<p class="empty">No rolls yet.</p>'}</div>
+  </section>`;
+  $$('.rc img').forEach(im=>fill(im,id,+im.dataset.r,1));
+  const th=$('#theme'); if(th) th.onclick=toggleTheme;
+  const ed=$('#edit'); if(ed) ed.onclick=()=>toast('Editing your profile comes with accounts');
+  const fo=$('#fol'); if(fo) fo.onclick=()=>{ following[id]=!following[id]; fo.textContent=following[id]?'Following':'Follow';
+    fo.className=`btn sm ${following[id]?'secondary':'primary'}`; fo.setAttribute('aria-pressed',following[id]); $('#fl').textContent=num(followers()) };
+  $('#share').onclick=async()=>{ const url=location.href.split('#')[0]+'#/u/'+id;
+    try{ if(navigator.share){ await navigator.share({title:`${u.name} on UNROLL`,url}); return } await navigator.clipboard.writeText(url); toast('Profile link copied') }
+    catch(e){ if(e&&e.name!=='AbortError') toast('Could not copy the link') } };
+  scrollTo(0,0);
+}
+function rollPage(id,roll){
+  const u=U[id], p=posts.find(x=>x.u===id&&x.roll===roll); if(!p){location.hash='#/home';return}
+  setTop(`${back}<span class="t-title">Roll ${pad(roll,3)}</span>`);
+  view.innerHTML=`<section class="screen rollp">
+   <div class="rp wrap"><a class="av" href="#/u/${id}" style="--h:${u.hue}">${u.name[0]}</a><div class="p-who"><a class="p-name" href="#/u/${id}">${u.name}</a><span class="p-sub">${dayName(p.t)} · ${md(p.t)} · ${clock(p.t)}</span></div><span class="stamp rp-stamp">${stamp(p.t)}</span></div>
+   <div class="grid15">${range(p.n).map(n=>`<button class="g-tile" data-n="${n}" data-f="${pad(n)}" aria-label="Photo ${n}"><span class="ph"><img alt=""></span></button>`).join('')}</div>
+  </section>`;
+  $$('.g-tile').forEach(b=>{ fill($('img',b),id,roll,+b.dataset.n); b.onclick=()=>openRoll(p,+b.dataset.n-1) });
+  scrollTo(0,0);
+}
+/* ---------- camera: shows the roll filling up; shot 15 posts it by itself ---------- */
+let camShots=9, posting=false;
+const NETS=['Home Wi-Fi','Phone hotspot'];
+function camera(){
+  const r=nextRoll.you, last=posts.find(p=>p.u==='you');
+  setTop(`${brand}<span class="t-title"></span>`);
+  view.innerHTML=`<section class="screen devp wrap">
+   <p class="eyebrow">Your camera</p>
+   <h1 class="dv-title">Roll <span>${pad(r,3)}</span></h1>
+   <p class="dv-sub" id="cs"></p>
+   <div class="frames" id="fr" aria-hidden="true">${range(SHOTS).map(n=>`<i data-n="${n}"></i>`).join('')}</div>
+   <p class="c-note" id="cn"></p>
+   <dl class="crows">
+    <div><dt>Last posted</dt><dd>${last?`<a href="#/roll/you/${last.roll}">Roll ${pad(last.roll,3)} · ${dayName(last.t)}</a>`:'Nothing yet'}</dd></div>
+    <div><dt>Wi-Fi</dt><dd>${NETS.join(' · ')}</dd></div>
+    <div><dt>Battery</dt><dd>82%</dd></div>
+    <div><dt>Camera</dt><dd>UNROLL 001 · Camera 01</dd></div>
+   </dl>
+   <button class="btn secondary" id="shoot">Take a shot</button>
+   <p class="fine">Prototype: this button stands in for the camera's shutter.</p>
+  </section>`;
+  const paint=()=>{
+    $('#cs').textContent=posting?`Posting · ${SHOTS} of ${SHOTS} shots`:`${camShots} of ${SHOTS} shots · ${SHOTS-camShots} left`;
+    $$('#fr i').forEach(x=>x.className=+x.dataset.n<=camShots?'on':'');
+    $('#cn').textContent=posting?'Posting your roll…':camShots===SHOTS-1?'One left. Shot 15 posts the roll by itself.':'Shot 15 posts the roll by itself.';
+    $('#shoot').disabled=posting;
+  };
+  paint();
+  $('#shoot').onclick=async()=>{
+    if(posting) return;
+    camShots++; paint();
+    if(camShots<SHOTS) return;
+    posting=true; paint();
+    for(let n=1;n<=SHOTS;n++){ $('#cn').textContent=`Posting photo ${n} of ${SHOTS}…`; await new Promise(z=>setTimeout(z,110)) }
+    posts.unshift({u:'you',roll:r,t:new Date(),n:SHOTS,likes:0,liked:false,fresh:true});
+    nextRoll.you++; camShots=0; posting=false; homeY=0;
+    toast(`Roll ${pad(r,3)} posted`);
+    if(cur==='camera') camera();
+  };
+  scrollTo(0,0);
+}
+
+/* ---------- router ---------- */
+function route(){
+  if(cur==='home') homeY=scrollY;
+  const [a,b,c]=location.hash.replace(/^#\/?/,'').split('/');
+  cur=a||'home';
+  if(a==='camera'||a==='develop') camera(); else if(a==='me') profile('you'); else if(a==='u') b==='you'?profile('you'):profile(b);
+  else if(a==='roll') rollPage(b,+c); else { cur='home'; home() }
+  const tab=cur==='camera'||cur==='develop'?'camera':cur==='me'||(cur==='u'&&b==='you')||(cur==='roll'&&b==='you')?'me':'home';
+  $$('.tabs a').forEach(x=>x.setAttribute('aria-current',x.dataset.tab===tab?'page':'false'));
+}
+addEventListener('hashchange',route);
+let toastT=0;
+function toast(t){const el=$('#toast'); el.textContent=t; el.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>el.hidden=true,2600)}
+
+/* ---------- full-screen viewer: swipe, pinch or double-tap to zoom ---------- */
+const V=$('#viewer'), stage=$('#vstage'), vimg=$('#vimg');
+let VP=null, vi=0, tok=0, z=1, tx=0, ty=0, lastFocus=null;
+function openRoll(p,i){ VP=p; lastFocus=document.activeElement; V.hidden=false; document.body.style.overflow='hidden'; show(i); $('#vclose').focus() }
+function closeV(){ V.hidden=true; document.body.style.overflow=''; lastFocus&&lastFocus.focus() }
+function apply(anim){ vimg.style.transition=anim?'transform .26s cubic-bezier(.2,.8,.2,1), opacity .2s':'none'; vimg.style.transform=`translate(${tx}px,${ty}px) scale(${z})` }
+async function show(i,dir=0){
+  vi=(i+VP.n)%VP.n; const t=++tok, u=U[VP.u];
+  $('#vtitle').innerHTML=`${u.name} · Roll ${pad(VP.roll,3)}<small>${pad(vi+1)} / ${pad(VP.n)}</small>`;
+  const src=await photo(VP.u,VP.roll,vi+1); if(t!==tok) return;
+  z=1; ty=0; tx=dir*stage.clientWidth*.18; vimg.style.opacity=dir?0:1; apply(false);
+  vimg.src=src; vimg.alt=`${u.name}, roll ${VP.roll}, photo ${vi+1}`;
+  void vimg.offsetWidth; tx=0; vimg.style.opacity=1; apply(true);
+  const a=$('#vsave'); a.href=src; a.download=`UNROLL_${u.handle}_R${pad(VP.roll,3)}_${pad(vi+1)}.jpg`;
+  photo(VP.u,VP.roll,(vi+1)%VP.n+1);
+}
+function go(d){ tx=-d*stage.clientWidth*.25; vimg.style.opacity=0; apply(true); setTimeout(()=>show(vi+d,d),140) }
+function clampPan(){ const w=vimg.offsetWidth*z, h=vimg.offsetHeight*z, mx=Math.max(0,(w-stage.clientWidth)/2), my=Math.max(0,(h-stage.clientHeight)/2); tx=Math.min(mx,Math.max(-mx,tx)); ty=Math.min(my,Math.max(-my,ty)) }
+function zoomAt(nz,cx,cy){ nz=Math.min(4,Math.max(1,nz)); tx=cx-(cx-tx)*nz/z; ty=cy-(cy-ty)*nz/z; z=nz; if(z<=1){z=1;tx=ty=0} clampPan() }
+const rel=(x,y)=>{const r=stage.getBoundingClientRect(); return [x-r.left-r.width/2, y-r.top-r.height/2]};
+const pts=new Map(); let g=null, tap={t:0,x:0,y:0};
+stage.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button')) return;
+  try{stage.setPointerCapture(e.pointerId)}catch(_){} pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===1) g={k:'pan',x:e.clientX,y:e.clientY,tx,ty,moved:false};
+  else if(pts.size===2){const [a,b]=[...pts.values()]; g={k:'pinch',d:Math.hypot(a.x-b.x,a.y-b.y)||1,z,tx,ty,c:rel((a.x+b.x)/2,(a.y+b.y)/2)}}
+});
+stage.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId)||!g) return; pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(g.k==='pinch'&&pts.size>1){const [a,b]=[...pts.values()]; z=g.z; tx=g.tx; ty=g.ty; zoomAt(g.z*Math.hypot(a.x-b.x,a.y-b.y)/g.d,...g.c); apply(false); return}
+  if(g.k!=='pan') return;
+  const dx=e.clientX-g.x, dy=e.clientY-g.y; if(Math.abs(dx)+Math.abs(dy)>8) g.moved=true;
+  if(z>1){tx=g.tx+dx; ty=g.ty+dy; clampPan(); apply(false)} else {tx=dx; vimg.style.opacity=1-Math.min(Math.abs(dx)/700,.35); apply(false)}
+});
+function endPtr(e){
+  if(!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if(!g) return;
+  if(g.k==='pinch'){ if(pts.size===0){apply(true); g=null} else {const p=[...pts.values()][0]; g={k:'pan',x:p.x,y:p.y,tx,ty,moved:true}} return }
+  const dx=e.clientX-g.x;
+  if(!g.moved){ const now=Date.now();
+    if(now-tap.t<320&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<30){ zoomAt(z>1?1:2.5,...rel(e.clientX,e.clientY)); apply(true); tap.t=0 } else tap={t:now,x:e.clientX,y:e.clientY} }
+  else if(z===1){ vimg.style.opacity=1; if(Math.abs(dx)>60) go(dx<0?1:-1); else {tx=0; apply(true)} }
+  g=null;
+}
+stage.addEventListener('pointerup',endPtr); stage.addEventListener('pointercancel',endPtr);
+stage.addEventListener('wheel',e=>{e.preventDefault(); zoomAt(z*(e.deltaY<0?1.12:1/1.12),...rel(e.clientX,e.clientY)); apply(false)},{passive:false});
+$('#vclose').onclick=closeV; $('#vprev').onclick=()=>go(-1); $('#vnext').onclick=()=>go(1);
+addEventListener('keydown',e=>{ if(V.hidden) return; if(e.key==='Escape') closeV(); else if(e.key==='ArrowRight') go(1); else if(e.key==='ArrowLeft') go(-1) });
+
+(function(){var b=new URLSearchParams(location.search).get('back');if(!b||/[:\\]|^\/\//.test(b))return;
+ var a=document.createElement('a');a.className='exit';a.href=b;a.textContent='\u2190 Back';
+ document.body.prepend(a);document.body.classList.add('has-exit')})();
+route();
+</script>
+</body>
+</html>

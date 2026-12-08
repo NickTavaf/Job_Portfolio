@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNROLL 001 Documentation</title>
+<meta name="claude:search" content="Documentation for UNROLL 001, a small DIY digital camera with a 3D-printed shell. It shows cut-out photos of the first printed shell and has places for screenshots of the phone app. Minimal black-and-white layout, like a product photo sheet or build log.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, quiet and exact: a maker's build log
+   IDEA a black-and-white product spec sheet, the kind packed in the box with a camera
+   PICTURE the first printed shell, cut out, on large grey plates: front large, back and angle beside
+   COLOUR white paper, black ink, greys only; the photos bring the only colour
+   TYPE Inter Tight for headings and figures, Inter for text
+   LAYOUT laptop: title row, then photo plate grid 2:1; phone: title, front photo, back and angle side by side, then text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#0c0c0c,#f2f2f2);--mute:light-dark(#5e5e5e,#a3a3a3);--rule:light-dark(#e3e3e3,#262626);--plate:light-dark(#f1f1f0,#181818);--chip:light-dark(#0c0c0c,#f2f2f2);--chip-ink:light-dark(#ffffff,#0c0c0c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+h1,h2,h3,.fig-n{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;min-height:56px}
+.mark{font:700 17px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;margin-left:auto}
+.links a{font-size:15px;color:var(--mute);text-decoration:none;padding:6px 0}
+.links a:hover,.links a:focus-visible{color:var(--ink)}
+header{padding-top:clamp(36px,6vw,72px);padding-bottom:28px}
+h1{font-size:clamp(36px,5.4vw,52px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
+.lede{max-width:640px;margin:14px 0 0;color:var(--mute);font-size:17px;text-wrap:pretty}
+.sec{border-top:1px solid var(--ink);padding-top:22px;margin-top:clamp(48px,7vw,88px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:baseline;margin-bottom:22px}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.1;margin:0;font-weight:600}
+.status{font-size:14px;font-weight:600;background:var(--chip);color:var(--chip-ink);border-radius:99px;padding:4px 12px;white-space:nowrap}
+.status.out{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.plates{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto auto;gap:14px}
+.plate{margin:0;background:var(--plate);border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
+.plate:first-child{grid-row:span 2}
+.plate .img{flex:1;display:grid;place-items:center;padding:clamp(8px,2vw,24px)}
+.plate img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+.plate figcaption{padding:10px 14px 12px;font-size:14px;font-weight:600;border-top:1px solid var(--rule)}
+.date{font-size:15px;color:var(--mute);white-space:nowrap}
+.plate figcaption b{color:var(--ink);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0 0;border-top:1px solid var(--rule)}
+.facts div{padding:14px 16px 4px 0}
+.facts dt{font-size:13px;color:var(--mute)}
+.facts dd{margin:2px 0 0;font:600 18px/1.3 "Inter Tight",Inter,sans-serif}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px}
+h3{font-size:20px;line-height:1.2;margin:0 0 6px;font-weight:600}
+.cols p{margin:0;color:var(--mute);max-width:60ch}
+ol.learn{list-style:none;margin:14px 0 0;padding:0;counter-reset:n}
+ol.learn li{counter-increment:n;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;padding:14px 0;border-top:1px solid var(--rule)}
+ol.learn li::before{content:counter(n);font:600 14px/1.6 "Inter Tight",Inter,sans-serif;width:24px;height:24px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;line-height:1}
+ol.learn b{display:block;font-weight:600}
+ol.learn span{color:var(--mute)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--rule)}
+thead th{font-size:13px;font-weight:500;color:var(--mute);border-top:0;padding-top:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.n{white-space:nowrap}
+.app{display:grid;grid-template-columns:repeat(3,minmax(0,180px));gap:14px}
+.phone{aspect-ratio:390/844;border:1px dashed color-mix(in srgb,var(--ink) 35%,transparent);border-radius:28px;display:grid;place-items:end center;padding:18px;color:var(--mute);font-size:14px;text-align:center}
+.blurb{margin:-8px 0 18px;max-width:52ch;font-size:17px;color:var(--mute);text-wrap:pretty}
+.stage{margin:0;background:var(--plate);border-radius:4px;position:relative;align-self:start}
+.solo{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center;padding:clamp(24px,4vw,48px) clamp(20px,5vw,64px)}
+.info .blurb{margin:0 0 14px;color:var(--ink)}
+.info .chg{margin:0}
+.jl{margin:22px 0 8px;font-size:13px;color:var(--mute)}
+.jumps{display:flex;flex-wrap:wrap;gap:8px}
+.jump{font:500 14px/1 Inter,system-ui,sans-serif;color:var(--ink);background:none;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:99px;padding:9px 15px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.jump:hover{border-color:var(--ink)}
+.jump[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fs{display:inline-block;margin-top:22px;font-size:14px;font-weight:600;text-decoration:none}
+@media(max-width:700px){.solo{grid-template-columns:minmax(0,1fr);justify-items:center}.solo .device{width:min(260px,72vw)}.info{width:100%}}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,250px));justify-content:center;gap:clamp(16px,3.5vw,48px);padding:clamp(24px,4vw,48px) clamp(16px,3vw,40px)}
+.phones figure{margin:0}
+.phones figcaption{margin-top:12px;font-size:14px;font-weight:600;text-align:center}
+.device{background:#0d0d0e;border-radius:34px;padding:7px;box-shadow:0 1px 2px #0000001a,0 22px 40px -22px #00000066}
+.screen{position:relative;width:100%;aspect-ratio:390/844;border-radius:28px;overflow:hidden;background:#0c0c0c}
+.screen iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0}
+.stage .bar{padding:10px 14px 12px;font-size:14px;color:var(--mute);border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px}
+.stage .bar a{color:var(--ink);font-weight:600;text-decoration:none}
+@media(max-width:700px){.phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;justify-content:flex-start;scrollbar-width:none}.phones::-webkit-scrollbar{display:none}.phones figure{flex:0 0 min(230px,68vw);scroll-snap-align:center}}
+.note{margin:14px 0 0;color:var(--mute);font-size:15px;max-width:640px}
+.pnav{display:flex;align-items:center;gap:10px}
+.plates{position:relative}
+.parrow{position:absolute;z-index:3;top:50%;width:44px;height:44px;margin:0;padding:0;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);cursor:pointer;display:grid;place-items:center;transform:translateY(-50%);box-shadow:0 4px 18px rgba(0,0,0,.18);transition:background .2s,color .2s,border-color .2s,opacity .2s,transform .2s cubic-bezier(.2,.7,.2,1)}
+.parrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.parrow.prev{left:12px}.parrow.next{right:12px}
+.parrow:hover:not(:disabled){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.parrow:active:not(:disabled){transform:translateY(-50%) scale(.94)}
+.parrow:disabled{opacity:0;pointer-events:none}
+.parrow:focus-visible,.plate.thumb:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.prints{position:relative;--side:68px}
+.prints .plates,.prints .stage{margin-inline:var(--side)}
+.parrow{position:absolute;z-index:5;width:46px;height:46px;border-radius:50%;box-shadow:none;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.parrow.prev{left:0}.parrow.next{right:0}
+.parrow:disabled{opacity:.22;pointer-events:none}
+@media(max-width:600px){.prints{--side:38px}.parrow{width:32px;height:32px}.parrow svg{width:15px;height:15px}}
+.print{will-change:opacity,transform}
+.plate.thumb{cursor:pointer;transition:opacity .2s,box-shadow .2s}
+.plate.thumb:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 35%,transparent)}
+.plate.thumb:hover img{transform:scale(1.03)}
+.plate img{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.pnav .date{margin-right:6px}
+.pcount{font-size:14px;color:var(--mute);min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
+.print[hidden]{display:none}
+.prints{display:grid;grid-template-rows:auto auto}
+.print{grid-column:1;grid-row:1/3;display:grid;grid-template-rows:subgrid;row-gap:0}
+.ptext{align-self:start}
+.print.off{visibility:hidden;pointer-events:none}
+.print{position:relative;background:var(--bg)}
+.print.top{z-index:2}
+.plates{align-self:start;aspect-ratio:2/1.08;grid-template-rows:repeat(2,minmax(0,1fr))}
+.plate .img{position:relative;min-height:0;padding:0}
+.plate img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;padding:clamp(8px,2vw,24px)}
+ul.chg{margin:0 0 10px;padding-left:1.15em;color:var(--mute);max-width:62ch}
+ul.chg li{padding:2px 0}
+.note-sm{margin:0 0 18px;font-size:15px;color:var(--mute);font-style:italic}
+.plates.four{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
+.plates.four .plate:first-child{grid-row:span 2}
+.plates.four .plate:last-child{grid-column:span 2}
+.plates.five{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
+.plates.five .plate:first-child{grid-row:span 2}
+@media(max-width:600px){.plates.five{grid-template-columns:repeat(4,minmax(0,1fr))}.plates.five .plate:first-child{grid-row:auto}}
+@media(max-width:600px){.plates.four{grid-template-columns:repeat(3,minmax(0,1fr))}.plates.four .plate:first-child{grid-row:auto}.plates.four .plate:last-child{grid-column:auto}.sec-head:has(.pnav){grid-template-columns:minmax(0,1fr)}.pnav .date{margin-right:auto}}
+footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--rule);padding-block:24px 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+.plates,.plates.four,.plates.five{aspect-ratio:1/1.08;grid-template-rows:minmax(0,2.5fr) minmax(0,1fr)}
+.plate img{padding:6px}
+.plates{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.plate:first-child{grid-column:1/-1;grid-row:auto}
+.plate figcaption{font-size:13px}
+.cols{grid-template-columns:minmax(0,1fr)}
+.app{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:420px}
+.phone{border-radius:16px;padding:8px;font-size:13px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--rule)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;white-space:normal}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="mark" href="#top">UNROLL 001</a>
+ <div class="links"><a href="#prints">Prints</a><a href="#app">App</a></div>
+</div></nav>
+
+<main class="wrap" id="top">
+<header><h1>Documentation</h1></header>
+
+<section id="prints" class="sec" style="margin-top:0" aria-roledescription="carousel" aria-label="Prints">
+ <div class="sec-head">
+  <h2 id="pTitle">Print 3</h2>
+  <div class="pnav">
+   <span class="date" id="pDate">7 Dec 2026</span>
+   <span class="pcount" id="pCount">3 / 3</span>
+   <button type="button" class="parrow prev" id="pPrev" aria-label="Newer print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <button type="button" class="parrow next" id="pNext" aria-label="Older print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+ </div>
+
+ <div class="prints">
+ <div class="print off" data-title="Print 1" data-date="6 Dec 2026">
+  <div class="ptext">
+  <p class="blurb">The first print of the camera: just the shell, taped together, to test where all the parts will go. The lens and the USB-C port were on the right side, far from the viewfinder on the left.</p>
+  </div>
+  <div class="plates">
+   <figure class="plate"><div class="img"><img src="photos/shell_v1_front.png" alt="Front of the black print 1 shell on a silver stand" width="1022" height="767" loading="lazy"></div><figcaption>Front</figcaption></figure>
+   <figure class="plate"><div class="img"><img src="photos/shell_v1_back.png" alt="Back of print 1 with the screen window" width="928" height="696" loading="lazy"></div><figcaption>Back</figcaption></figure>
+   <figure class="plate"><div class="img"><img src="photos/shell_v1_angle.png" alt="Print 1 from an angle" width="1135" height="851" loading="lazy"></div><figcaption>Angle</figcaption></figure>
+  </div>
+ </div>
+
+ <div class="print off" data-title="Print 2" data-date="7 Dec 2026">
+  <div class="ptext">
+  <p class="blurb">Everything moved so the lens lines up with the viewfinder.</p>
+  <ul class="chg">
+   <li>Lens moved to the left side, right under the viewfinder.</li>
+   <li>Viewfinder moved closer to the left edge.</li>
+   <li>USB-C and SD card opening moved to the left side.</li>
+   <li>Screen window on the back moved 16 mm toward the middle, away from the eyepiece.</li>
+   <li>Battery and circuit board moved to the right half.</li>
+  </ul>
+  <p class="note-sm">Marked up for print 3: lens moves right, USB-C plug moves to the bottom.</p>
+  </div>
+  <div class="plates four">
+   <figure class="plate"><div class="img"><img src="photos/shell_v2_front.png" alt="Front of the blue print 2 shell, with the new lens spot for print 3 drawn in marker" width="1100" height="824"></div><figcaption>Front</figcaption></figure>
+   <figure class="plate"><div class="img"><img src="photos/shell_v2_back.png" alt="Back of print 2 with the screen window and eyepiece" width="1100" height="825" loading="lazy"></div><figcaption>Back</figcaption></figure>
+   <figure class="plate"><div class="img"><img src="photos/shell_v2_top.png" alt="Print 2 lying on its back, with the new plug spot drawn on the bottom" width="1100" height="824" loading="lazy"></div><figcaption>Angle</figcaption></figure>
+   <figure class="plate"><div class="img"><img src="photos/shell_v2_side.png" alt="Left side of print 2 with the USB-C and SD card opening" width="1100" height="825" loading="lazy"></div><figcaption>Left side</figcaption></figure>
+  </div>
+ </div>
+ <div class="print" data-title="Print 3" data-date="7 Dec 2026">
+  <div class="ptext">
+  <p class="blurb">The lens moved to the spot marked on print 2, and the USB-C port now points down.</p>
+  <ul class="chg">
+   <li>Lens moved about 20 mm right, to the spot drawn on print 2.</li>
+   <li>The camera board is turned so its USB-C port and microSD card point down.</li>
+   <li>New opening in the bottom: the charging cable goes up a closed tube to the port.</li>
+   <li>The side opening is gone.</li>
+   <li>Flash LEDs fitted in the front.</li>
+  </ul>
+  </div>
+  <div class="plates five">
+   <figure class="plate"><div class="img"><img src="photos/shell_v3_front.png" alt="Front of the dark blue print 3 shell with the two flash LEDs fitted" width="1100" height="825"></div><figcaption>Front</figcaption></figure>
+   <figure class="plate"><div class="img"><img src="photos/shell_v3_angle.png" alt="Print 3 from the front, at an angle" width="1100" height="825" loading="lazy"></div><figcaption>Angle</figcaption></figure>
+   <figure class="plate"><div class="img"><img src="photos/shell_v3_back.png" alt="Back of print 3 with the screen window and eyepiece" width="1100" height="825" loading="lazy"></div><figcaption>Back</figcaption></figure>
+   <figure class="plate"><div class="img"><img src="photos/shell_v3_side.png" alt="Right end of print 3, showing the two shells" width="1100" height="825" loading="lazy"></div><figcaption>Side</figcaption></figure>
+   <figure class="plate"><div class="img"><img src="photos/shell_v3_bottom.png" alt="Bottom of print 3 with the new USB-C and microSD opening" width="1100" height="503" loading="lazy"></div><figcaption>Bottom</figcaption></figure>
+  </div>
+ </div>
+ </div>
+</section>
+
+<section id="app" class="sec" aria-roledescription="carousel" aria-label="App versions">
+ <div class="sec-head">
+  <h2 id="aTitle">App V3</h2>
+  <div class="pnav">
+   <span class="pcount" id="aCount">3 / 3</span>
+   <button type="button" class="parrow prev" id="aPrev" aria-label="Newer version"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <button type="button" class="parrow next" id="aNext" aria-label="Older version"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+ </div>
+ <div class="prints">
+ <div class="print off" data-title="App V1">
+  <div class="stage solo">
+   <div class="device"><div class="screen"><iframe src="app-v1-darkroom.html?demo" title="App V1, live" loading="lazy"></iframe></div></div>
+   <div class="info">
+    <p class="blurb">The first two designs. Each one shows a single roll at a time, with no accounts yet. Made-up photos, just a test of the look.</p>
+    <ul class="chg"><li>Darkroom: dark and photo-first. Photos develop in from black.</li><li>Contact: Swiss and graphic, like a contact sheet, with a big roll number.</li></ul>
+    <p class="jl">Jump to</p>
+    <div class="jumps"><button type="button" class="jump" data-src="app-v1-darkroom.html?demo" data-full="app-v1-darkroom.html?demo" aria-pressed="true">Darkroom</button><button type="button" class="jump" data-src="app-v1-contact.html?demo" data-full="app-v1-contact.html?demo" aria-pressed="false">Contact</button></div>
+    <a class="fs" href="app-v1-darkroom.html?demo">Full screen ↗</a>
+   </div>
+  </div>
+ </div>
+ <div class="print off" data-title="App V2">
+  <div class="stage solo">
+   <div class="device"><div class="screen"><iframe src="app.html?theme=dark#/home" title="App V2, live" loading="lazy"></iframe></div></div>
+   <div class="info">
+    <p class="blurb">Contact became a social app with three tabs. No photos yet, just a test of how everything might look.</p>
+    <ul class="chg"><li>Home: everyone’s rolls, newest first. Swipe through each roll.</li><li>Camera: your roll filling up. Shot 15 posts it by itself.</li><li>You: followers, following and all your rolls.</li><li>Light and dark mode.</li></ul>
+    <p class="jl">Jump to</p>
+    <div class="jumps"><button type="button" class="jump" data-src="app.html?theme=dark#/home" aria-pressed="true">Home</button><button type="button" class="jump" data-src="app.html?theme=dark#/camera" aria-pressed="false">Camera</button><button type="button" class="jump" data-src="app.html?theme=dark#/me" aria-pressed="false">You</button></div>
+    <a class="fs" href="app.html?theme=dark&amp;back=index.html%23app#/home">Full screen ↗</a>
+   </div>
+  </div>
+ </div>
+ <div class="print" data-title="App V3">
+  <div class="stage solo">
+   <div class="device"><div class="screen"><iframe src="app-v3.html?theme=dark#/home" title="App V3, live" loading="lazy"></iframe></div></div>
+   <div class="info">
+    <p class="blurb">A cleaner look, closer to a built-in iPhone app. Now with real photos, and a different style for each person.</p>
+    <ul class="chg"><li>Home: the people you follow. Double-tap a photo to like it.</li><li>Explore: everyone’s rolls as tiles of different heights.</li><li>Every person has their own photos and profile picture.</li><li>Comments, likes and follows in Activity.</li><li>The Camera tab icon is your camera’s battery.</li></ul>
+    <p class="jl">Jump to</p>
+    <div class="jumps"><button type="button" class="jump" data-src="app-v3.html?theme=dark#/home" data-full="app-v3.html?theme=dark&amp;back=index.html%23app#/home" aria-pressed="true">Home</button><button type="button" class="jump" data-src="app-v3.html?theme=dark#/explore" data-full="app-v3.html?theme=dark&amp;back=index.html%23app#/explore" aria-pressed="false">Explore</button><button type="button" class="jump" data-src="app-v3.html?theme=dark#/camera" data-full="app-v3.html?theme=dark&amp;back=index.html%23app#/camera" aria-pressed="false">Camera</button><button type="button" class="jump" data-src="app-v3.html?theme=dark#/me" data-full="app-v3.html?theme=dark&amp;back=index.html%23app#/me" aria-pressed="false">You</button></div>
+    <a class="fs" href="app-v3.html?theme=dark&amp;back=index.html%23app#/home">Full screen ↗</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <span>UNROLL 001</span>
+</div></footer>
+<script>
+const fit=()=>document.querySelectorAll('.screen').forEach(s=>{s.firstElementChild.style.transform=`scale(${s.clientWidth/390})`});
+const ro=new ResizeObserver(fit); document.querySelectorAll('.screen').forEach(s=>ro.observe(s)); fit();
+function slider(secId,ids){const sec=document.getElementById(secId),sl=[...sec.querySelectorAll('.print')].reverse();if(!sl.length)return;let i=sl.findIndex(x=>!x.classList.contains('off')),busy=false;
+const [T,D,C,P,N]=ids.map(x=>x&&document.getElementById(x));sec.querySelector('.prints').append(P,N);
+const still=matchMedia('(prefers-reduced-motion: reduce)');const EASE='cubic-bezier(.2,.7,.2,1)';
+const anim=(el,k,o)=>{if(still.matches||!el.animate)return Promise.resolve();const a=el.animate(k,o);return Promise.race([a.finished.catch(()=>{}),new Promise(r=>setTimeout(r,(o.duration||0)+120))]).then(()=>{if(!o.fill)a.cancel();});};
+function place(){const m=sl[i].querySelector('.plates,.stage');if(!m)return;P.style.top=N.style.top=(m.offsetTop+m.offsetHeight/2)+'px';}
+function head(){T.textContent=sl[i].dataset.title;if(D)D.textContent=sl[i].dataset.date;C.textContent=(sl.length-i)+' / '+sl.length;P.disabled=i===0;N.disabled=i===sl.length-1;}
+const ready=el=>Promise.race([Promise.all([...[...el.querySelectorAll('img')].map(im=>{im.loading='eager';return im.decode().catch(()=>{})}),...[...el.querySelectorAll('iframe')].map(f=>{f.loading='eager';return f.dataset.ok?0:new Promise(r=>f.addEventListener('load',r,{once:true}))})]),new Promise(r=>setTimeout(r,2500))]);
+document.querySelectorAll('iframe').forEach(f=>f.addEventListener('load',()=>f.dataset.ok=1));
+addEventListener('load',()=>setTimeout(()=>sl.forEach(ready),300));
+async function show(n){n=Math.max(0,Math.min(sl.length-1,n));if(n===i||busy)return;busy=true;const dir=n>i?1:-1,old=sl[i],nu=sl[n];
+ await ready(nu);i=n;const hd=[T,D,C].filter(Boolean);
+ const swapHead=(async()=>{await Promise.all(hd.map(e=>anim(e,[{opacity:1},{opacity:0}],{duration:120,fill:'forwards'})));head();hd.forEach(e=>e.getAnimations&&e.getAnimations().forEach(a=>a.cancel()));
+  await Promise.all(hd.map(e=>anim(e,[{opacity:0,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:260,easing:EASE})))})();
+ nu.classList.add('top');nu.classList.remove('off');nu.inert=false;old.inert=true;
+ await Promise.all([swapHead,anim(nu,[{opacity:0,transform:`translateX(${dir*14}px)`},{opacity:1,transform:'none'}],{duration:420,easing:EASE})]);
+ old.classList.add('off');nu.classList.remove('top');busy=false;}
+P.onclick=()=>show(i-1);N.onclick=()=>show(i+1);
+new ResizeObserver(place).observe(sec);
+// click a small photo to make it the big one
+sl.forEach(s=>{const fs=[...s.querySelectorAll('.plate')];const mark=()=>fs.forEach((f,k)=>{const t=k>0;f.classList.toggle('thumb',t);if(t){f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Show '+f.querySelector('figcaption').textContent+' large');}else{f.removeAttribute('tabindex');f.removeAttribute('role');f.removeAttribute('aria-label');}});
+ let swapping=false;
+ const swap=async f=>{if(swapping)return;swapping=true;const a=fs[0].querySelector('img'),b=f.querySelector('img'),ca=fs[0].querySelector('figcaption'),cb=f.querySelector('figcaption');
+  await Promise.all([anim(a,[{opacity:1,transform:'none'},{opacity:0,transform:'scale(.97)'}],{duration:150,easing:'ease-in',fill:'forwards'}),anim(b,[{opacity:1},{opacity:0}],{duration:150,fill:'forwards'}),anim(ca,[{opacity:1},{opacity:0}],{duration:150,fill:'forwards'})]);
+  const pre=new Image();pre.src=b.getAttribute('src');try{await pre.decode()}catch(e){}
+  for(const k of ['src','alt','width','height']){const v=a.getAttribute(k);a.setAttribute(k,b.getAttribute(k));b.setAttribute(k,v);}const c=ca.innerHTML;ca.innerHTML=cb.innerHTML;cb.innerHTML=c;mark();
+  [a,b,ca].forEach(e=>e.getAnimations&&e.getAnimations().forEach(x=>x.cancel()));
+  await Promise.all([anim(a,[{opacity:0,transform:'scale(1.03)'},{opacity:1,transform:'none'}],{duration:380,easing:EASE}),anim(b,[{opacity:0},{opacity:1}],{duration:300,easing:EASE}),anim(ca,[{opacity:0},{opacity:1}],{duration:300})]);
+  swapping=false;};
+ fs.forEach(f=>{f.addEventListener('click',()=>{if(f!==fs[0])swap(f)});f.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&f!==fs[0]){e.preventDefault();swap(f)}});});mark();});
+let x0=null,y0=0;
+sec.addEventListener('pointerdown',e=>{x0=null;if(e.pointerType!=='mouse'&&!e.target.closest('.device')){x0=e.clientX;y0=e.clientY}});
+sec.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(i+(dx<0?1:-1));});
+sec.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.plate.thumb'))return;if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
+sl.forEach((x,k)=>{x.classList.toggle('off',k!==i);x.inert=k!==i});head();place();}
+slider('prints',['pTitle','pDate','pCount','pPrev','pNext']);
+document.querySelectorAll('.solo').forEach(st=>{const f=st.querySelector('iframe'),fs=st.querySelector('.fs'),bs=[...st.querySelectorAll('.jump')];
+ bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));f.src=b.dataset.src;if(b.dataset.full)fs.href=b.dataset.full;});});slider('app',['aTitle',null,'aCount','aPrev','aNext']);
+</script>
+</body>
+</html>
